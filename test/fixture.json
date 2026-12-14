@@ -1,0 +1,41 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "주소",
+  "sampleCsv": "주소,메모\r\n서울특별시 강남구 역삼동 808,행1\r\n",
+  "sampleValues": [
+    "서울특별시 강남구 역삼동 808"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_site_score": {
+      "score": 78,
+      "grade": "B",
+      "summary": {
+        "total": 14
+      },
+      "cost": 50
+    }
+  },
+  "expect": {
+    "입지 점수": 78,
+    "등급": "B"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울특별시 강남구 역삼동 808",
+      "입지 점수": 78,
+      "등급": "B",
+      "요약": 14,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_site_score"
+  ],
+  "expectedFirstParams": {
+    "address": "서울특별시 강남구 역삼동 808",
+    "radius": "800",
+    "categories": "편의점,지하철역"
+  }
+}

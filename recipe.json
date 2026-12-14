@@ -1,0 +1,73 @@
+{
+  "id": "apick-site-score-report",
+  "bin": "site-score-report",
+  "title": "입지 점수 리포트",
+  "description": "후보지 주소 목록의 입지 점수를 계산해 순위표로 만들어 점포·사무실 입지를 비교합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "radius",
+      "help": "반경(m)",
+      "default": "800"
+    },
+    {
+      "name": "categories",
+      "help": "카테고리(쉼표 구분)",
+      "default": "편의점,지하철역"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_site_score",
+      "params": {
+        "address": "{input}",
+        "radius": "{opt.radius}",
+        "categories": "{opt.categories}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "입지 점수",
+      "path": [
+        "score",
+        "totalScore",
+        "siteScore"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "등급",
+      "path": [
+        "grade"
+      ]
+    },
+    {
+      "name": "요약",
+      "path": [
+        "summary.total",
+        "summary"
+      ],
+      "fmt": "cut:80"
+    }
+  ],
+  "summary": [
+    {
+      "type": "avg",
+      "col": "입지 점수",
+      "title": "평균 점수"
+    },
+    {
+      "type": "max",
+      "col": "입지 점수",
+      "title": "최고 점수"
+    }
+  ]
+}

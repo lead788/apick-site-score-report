@@ -1,0 +1,25 @@
+{
+  "name": "apick-site-score-report",
+  "version": "1.0.0",
+  "description": "입지 점수 리포트 — 후보지 주소 목록의 입지 점수를 계산해 순위표로 만들어 점포·사무실 입지를 비교합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "site-score-report": "bin/site-score-report.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/site-score-report.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "location",
+    "site-selection"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
